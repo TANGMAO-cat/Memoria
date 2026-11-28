@@ -3,6 +3,8 @@ All notable changes to Memoria are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
+### Tests
+- Language noise test cases moved to one file per language (`tests/fixtures/noise-lang/<code>.json`: `match`, `keep`, optional `eval`), so language PRs no longer conflict in the shared test and eval files. Same 96 eval items and the same results.
 ### Fixed
 - **Tasks tab: completed tasks were never listed.** Tasks the agent finished in its own todo list, or closed with a commit, are stored as done but the Completed column only showed tasks checked off by hand. They are listed now, and unchecking one reopens it as an open task.
 - **Handoff text was hard to read in the light theme** (light grey on white). It uses the normal text colour now, and the empty hint is translated instead of mixing English and Indonesian.
