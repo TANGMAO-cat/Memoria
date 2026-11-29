@@ -44,136 +44,29 @@ test("every language file is valid and registered", () => {
   }
 });
 
-test("matching: whole words, apostrophes and commas ignored, all languages", () => {
-  const cases = {
-    "Let me check the config file first.": "agent-narration",
-    "Let’s run the tests again now please.": "agent-narration",
-    "Okay, now I will update the handler for login.": "agent-narration",
-    "Saya akan cek file konfigurasi dulu sebelum lanjut.": "agent-narration",
-    "Saya mulai kerjakan sambil build sebelumnya jalan.": "agent-narration",
-    "Mau saya lanjutkan jadi file PRD.md + skema SQL?": "offer-question",
-    "Would you like me to add tests for the parser too?": "offer-question",
-    "Deployed the fix; hope this helps with the release.": "generic-agent",
-    "Semoga membantu ya kalau ada pertanyaan lagi.": "generic-agent",
-    "Sementara itu, kosongkan dulu kolomnya lalu coba lagi.": "agent-narration",
-    "Tolong tambahkan tombol share di halaman hasil.": "user-request",
-    "Use offset and limit parameters to read specific portions of the file.": "generic-agent",
-    "Để tôi kiểm tra file cấu hình trước đã.": "agent-narration",
-    "Để mình xem lại đoạn code này nhé.": "agent-narration",
-    "Bạn có muốn tôi thêm test cho parser không?": "offer-question",
-    "Đã sửa xong, hy vọng giúp ích cho bạn.": "generic-agent",
-    "Giúp tôi thêm nút chia sẻ vào trang kết quả.": "user-request",
-    "Laissez-moi vérifier le fichier de configuration d'abord.": "agent-narration",
-    "Je vais d'abord vérifier le handler de connexion.": "agent-narration",
-    "Je suis en train de lire le code source.": "agent-narration",
-    "Voulez-vous que je continue avec les tests ?": "offer-question",
-    "Faut-il que je relance la compilation ?": "offer-question",
-    "Si vous avez besoin d'aide, n'hésitez pas à me dire.": "generic-agent",
-    "J'espère que cela vous aidera pour la mise en production.": "generic-agent",
-    "Pouvez-vous ajouter un bouton de partage sur la page ?": "user-request",
-    "Aidez-moi à corriger ce test qui échoue.": "user-request",
-    "S'il vous plaît, créez un fichier README pour ce dossier.": "user-request",
-    "Déjame revisar el archivo de configuración.": "agent-narration",
-    "Voy a comprobar primero si el handler de login funciona.": "agent-narration",
-    "Estoy leyendo el código fuente.": "agent-narration",
-    "Estoy empezando a comprobar los tests.": "agent-narration",
-    "Quieres que siga con las pruebas?": "offer-question",
-    "Debo seguir con la compilación?": "offer-question",
-    "Espero que esto te sirva para el lanzamiento.": "generic-agent",
-    "Avísame si necesitas algo más.": "generic-agent",
-    "Puedes añadir un botón de compartir en la página de resultados?": "user-request",
-    "Ayúdame a corregir este test que falla.": "user-request",
-    "Lass mich die Konfigurationsdatei prüfen.": "agent-narration",
-    "Ich werde zuerst prüfen, ob der Login-Handler funktioniert.": "agent-narration",
-    "Ich lese gerade den Quellcode.": "agent-narration",
-    "Ich bin dabei, die Tests zu starten.": "agent-narration",
-    "Möchtest du, dass ich mit den Tests weitermache?": "offer-question",
-    "Soll ich die Kompilierung neu starten?": "offer-question",
-    "Ich hoffe, das hilft dir beim Release.": "generic-agent",
-    "Sag mir gerne Bescheid, wenn du noch Fragen hast.": "generic-agent",
-    "Kannst du einen Share-Button auf der Ergebnisseite hinzufügen?": "user-request",
-    "Hilf mir, diesen fehlschlagenden Test zu korrigieren.": "user-request",
-    "मैं जाँच करता हूँ, सेटिंग फ़ाइल की सामग्री पहले देखता हूँ।": "agent-narration",
-    "मैं देखता हूँ, लॉगिन प्रक्रिया की गड़बड़ी को।": "agent-narration",
-    "मैं बनाता हूँ, नई टेस्ट फ़ाइल जोड़ता हूँ।": "agent-narration",
-    "मैं पहले जाँच करता हूँ, प्रमाणीकरण हैंडलर काम करता है या नहीं।": "agent-narration",
-    "क्या मैं जाँच करूँ, टेस्ट जारी रखूँ।": "offer-question",
-    "क्या मैं आगे बढ़ूँ, फ़ाइल बनाऊँ।": "offer-question",
-    "मैंने इसे ठीक किया, मदद करके खुशी होगी।": "generic-agent",
-    "यह मददगार होगा, रिलीज़ समय पर हुआ।": "generic-agent",
-    "कृपया मदद करें, शेयर बटन को परिणाम पेज पर जोड़ें।": "user-request",
-    "कृपया इसे जोड़ें, उपयोगकर्ता तालिका में कॉलम जोड़ें।": "user-request",
-    "Fammi dare un’occhiata al file di configurazione.": "agent-narration",
-    "Vuoi che aggiunga un test per il parser?": "offer-question",
-    "Ho aggiornato la documentazione. Spero che ti sia utile.": "generic-agent",
-    "Deixa-me verificar o ficheiro de configuração primeiro.": "agent-narration",
-    "Vou verificar primeiro se o handler de login funciona.": "agent-narration",
-    "Estou a ler o código-fonte.": "agent-narration",
-    "Estou a começar a verificar os testes.": "agent-narration",
-    "Queres que continue com os testes?": "offer-question",
-    "Devo continuar com os testes?": "offer-question",
-    "Espero que isto te sirva para o lançamento.": "generic-agent",
-    "Se precisares de ajuda, não hesites em dizer-me.": "generic-agent",
-    "Podes adicionar um botão de partilha na página?": "user-request",
-    "Ajuda-me a corrigir este teste que falha.": "user-request",
-  };
-  for (const [text, id] of Object.entries(cases)) assert.equal(noiseReason(text), id, text);
-  const keep = [
-    "Readings from the sensor are stored in Postgres daily.",
-    "Let measure performance with a benchmark before merge.",
-    "Use pnpm workspaces because they are faster here.",
-    "Checkout uses Stripe; refunds go through the admin panel.",
-    "Lanjutan dari keputusan kemarin: indexer pakai Postgres, bukan polling.",
-    "12 - AI layer pakai OpenRouter untuk respons chat di tahap MVP.",
-    "Để đo hiệu năng, chạy benchmark trước khi merge.",
-    "Tôi sẽ họp với team lúc 10 giờ sáng mai.",
-    "Je vais en réunion avec l'équipe à 10 heures.",
-    "Ajoutez une colonne à la table des utilisateurs avant la démo.",
-    "Je teste le nouveau framework cette semaine.",
-    "La vérification des logs prend du temps avant chaque déploiement.",
-    "Pruebo el nuevo framework esta semana.",
-    "Añade una columna a la tabla de usuarios antes de la demo.",
-    "Tengo mañana a las 10 una reunión con el equipo.",
-    "La revisión de los logs lleva tiempo antes de cada despliegue.",
-    "Ich teste das neue Framework diese Woche.",
-    "Füge eine Spalte zur Benutzertabelle hinzu, vor der Demo.",
-    "Ich habe morgen um 10 Uhr ein Meeting mit dem Team.",
-    "Die Überprüfung der Logs dauert vor jedem Deployment lange.",
-    "मैं इस सप्ताह नया फ्रेमवर्क परख रहा हूँ।",
-    "कल सुबह 10 बजे टीम के साथ मेरी बैठक है।",
-    "लॉग की जाँच में हर बार समय लगता है।",
-    "डिप्लॉय से पहले उपयोगकर्ता तालिका में कॉलम जोड़ें।",
-    "Abbiamo deciso di usare PostgreSQL per salvare le sessioni.",
-    "Ora il parser accetta anche i file senza intestazione.",
-    "Vou reunir com a equipa às 10 horas.",
-    "Adiciona uma coluna à tabela de utilizadores antes da demonstração.",
-    "Estou a testar o novo framework esta semana.",
-    "A verificação dos registos demora antes de cada implementação.",
-  ];
-  for (const text of keep) assert.equal(noiseReason(text), null, text);
+// Match and keep cases live in one file per language,
+// tests/fixtures/noise-lang/<code>.json, so language PRs never touch the same
+// lines: { "match": { sentence: rule id }, "keep": [sentences], "eval": [...] }.
+const CASES = path.join(path.dirname(fileURLToPath(import.meta.url)), "fixtures", "noise-lang");
+const caseFiles = fs.readdirSync(CASES).filter((f) => f.endsWith(".json"));
+
+test("every language has a case file with match and keep cases", () => {
+  for (const f of fs.readdirSync(SRC).filter((x) => x.endsWith(".json"))) {
+    assert.ok(caseFiles.includes(f), `add tests/fixtures/noise-lang/${f} with "match" and "keep" cases`);
+  }
+  for (const f of caseFiles) {
+    const d = JSON.parse(fs.readFileSync(path.join(CASES, f), "utf8"));
+    assert.ok(fs.existsSync(path.join(SRC, f)), `${f}: no matching src/engine/extract/noise-lang/${f}`);
+    assert.ok(d.match && Object.keys(d.match).length >= 1, `${f}: needs at least one "match" case`);
+    assert.ok(Array.isArray(d.keep) && d.keep.length >= 1, `${f}: needs at least one "keep" case`);
+    for (const id of Object.values(d.match)) assert.ok(KNOWN_IDS.has(id), `${f}: unknown rule id "${id}"`);
+  }
 });
-test("matching: character-based scripts (Japanese) with no artificial delimiters", () => {
-  // Real agent output in Japanese has no spaces; matching is character-based
-  // (script: "cjk"): fillers are stripped before start phrases, "anywhere"
-  // phrases are substrings of 6+ characters.
-  const cases = {
-    "はい、まず設定ファイルを確認します。": "agent-narration",
-    "では、次にログインハンドラーを確認します。": "agent-narration",
-    "それでは、続きましてビルドを実行します。": "agent-narration",
-    "かしこまりました。では、次にテストを実行します。": "agent-narration",
-    "はい、よろしければテストも追加しておきましょうか。": "offer-question",
-    "ご希望でしたら、ハンドラーのテストを追加しましょうか。": "offer-question",
-    "修正は完了しました。よろしくお願いします。": "generic-agent",
-    "問題があれば遠慮なくお申し付けください。お役に立てれば幸いです。": "generic-agent",
-    "共有ボタンを結果ページに追加してください。": "user-request",
-    "ログイン処理のバグを修正してください。": "user-request",
-  };
-  for (const [text, id] of Object.entries(cases)) assert.equal(noiseReason(text), id, text);
-  const keep = [
-    "新しいフレームワークを今週テストします。",
-    "ログの確認には毎回デプロイ前に時間がかかります。",
-    "明日の午前十時にチームとの打ち合わせがあります。",
-    "デモの前にユーザーテーブルへ列を追加します。",
-  ];
-  for (const text of keep) assert.equal(noiseReason(text), null, text);
-});
+
+for (const f of caseFiles) {
+  test(`matching: ${f.replace(/\.json$/, "")} cases`, () => {
+    const d = JSON.parse(fs.readFileSync(path.join(CASES, f), "utf8"));
+    for (const [text, id] of Object.entries(d.match)) assert.equal(noiseReason(text), id, text);
+    for (const text of d.keep) assert.equal(noiseReason(text), null, text);
+  });
+}

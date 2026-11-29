@@ -67,7 +67,16 @@ regular expressions, so you do not need to know the code to add a language.
    real statements.
 3. That's it for registration: every `*.json` in `noise-lang/` is loaded
    automatically, so you don't touch `index.ts`.
-4. Run `npm test` (`tests/noise-lang.test.mjs` checks every file) and
+4. Add `tests/fixtures/noise-lang/<code>.json` (copy `en.json` there too):
+   - `"match"`: sentences an agent really writes, each mapped to the rule id it
+     should hit;
+   - `"keep"`: real statements that start or contain similar words and must
+     stay memories (decisions, plans, "I test X this week");
+   - `"eval"` (optional): examples for `npm run eval:heuristic`, as
+     `{ "kind", "label": "noise" | "memory", "content" }`.
+
+   Each language has its own file, so language PRs do not conflict.
+5. Run `npm test` (`tests/noise-lang.test.mjs` checks every file) and
    `npm run eval:heuristic`.
 
 Matching ignores case, apostrophes and commas, and works on whole words, so
